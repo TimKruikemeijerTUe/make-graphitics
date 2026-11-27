@@ -11,9 +11,11 @@ class Molecule:
     Structure and bonding is defined within a derivative of this class.
     """
 
-    def crystal_params(self):
-        path: str = os.path.dirname(__file__) + "/../params/"
-        return yaml.load(open(path + "config.yaml"), Loader=yaml.FullLoader)
+    def crystal_params(self) -> dict:
+        path: Path = Path(__file__).parent.parent / "params"
+        with (path / "config.yaml").open() as f:
+            config: dict = yaml.safe_load(f)
+        return config
 
     def cell_shape(self):
         raise NotImplementedError("cell_shape not defined for this motif")
