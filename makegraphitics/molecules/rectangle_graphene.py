@@ -9,7 +9,7 @@ from .base import Molecule
 
 
 class Rectangle_Graphene(Molecule):
-    def __init__(self, x_length, y_length, forcefield="OPLS"):
+    def __init__(self, x_length: float, y_length: float, forcefield="OPLS"):
         # zigzag edges run along the x axis
         # armchair edges run along the y axis
         config = self.crystal_params()
@@ -42,9 +42,9 @@ class Rectangle_Graphene(Molecule):
 
         self.natoms: int = self.n_Cs + self.n_Hs
 
-    def cell_shape(self):
-        a: int = 100 + self.x_length
-        b: int = 100 + self.y_length
+    def cell_shape(self) -> list[float]:
+        a: float = 100 + self.x_length
+        b: float = 100 + self.y_length
         c: float = self.layer_gap
         return [a, b, c]
 

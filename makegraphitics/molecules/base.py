@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 
-import os
+from pathlib import Path
 
 import yaml
 
@@ -17,7 +17,7 @@ class Molecule:
             config: dict = yaml.safe_load(f)
         return config
 
-    def cell_shape(self):
+    def cell_shape(self) -> list[float]:
         raise NotImplementedError("cell_shape not defined for this motif")
 
     def cell_coords(self):
