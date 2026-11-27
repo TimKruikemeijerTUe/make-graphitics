@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 
 
-import makegraphitics as mg
 import numpy as np
 
-vdw_defs = {1: 90, 2: 91}
+import makegraphitics as mg
+
+vdw_defs: dict[int, int] = {1: 90, 2: 91}
 R = 15
 GO_separation = 10  # approx 1 nm in experiment (with water!)
 
@@ -18,7 +19,7 @@ oxidiser = mg.reactors.Oxidiser(
 for i in range(3):
     motif = mg.molecules.Hexagon_Graphene(R)
     new_layer = mg.Crystal(motif, [1, 1, 1])
-    new_layer = oxidiser.react(new_layer)
+    new_layer: mg.Crystal = oxidiser.react(new_layer)
 
     new_layer.coords = new_layer.coords + np.array((0, 0, i * GO_separation))
     sim = new_layer if i == 0 else mg.Combine(sim, new_layer)

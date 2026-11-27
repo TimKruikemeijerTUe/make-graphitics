@@ -12,7 +12,7 @@ oxidiser = mg.reactors.Oxidiser(
     new_island_freq=1e14,
     method="rf",
 )
-flake = oxidiser.react(flake)
+flake: mg.Crystal = oxidiser.react(flake)
 
 mg.Parameterise(flake, flake.vdw_defs)
 

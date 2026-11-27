@@ -4,8 +4,9 @@
 from math import cos, pi
 from pathlib import Path
 
-import makegraphitics as mg
 import yaml
+
+import makegraphitics as mg
 
 with Path("config.yaml").open() as f:
     config = yaml.safe_load(f)

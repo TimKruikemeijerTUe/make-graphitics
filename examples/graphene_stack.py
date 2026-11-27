@@ -3,15 +3,16 @@
 
 from pathlib import Path
 
-import makegraphitics as mg
 import numpy as np
 import yaml
+
+import makegraphitics as mg
 
 with Path("config.yaml").open() as f:
     config = yaml.safe_load(f)
 forcefield = "OPLS"
 
-vdw_defs = {1: 90, 2: 91}
+vdw_defs: dict[int, int] = {1: 90, 2: 91}
 R = 25
 for i in range(5):
     motif = mg.molecules.Hexagon_Graphene(R)

@@ -3,15 +3,16 @@
 
 from pathlib import Path
 
-import makegraphitics as mg
 import numpy as np
 import yaml
+
+import makegraphitics as mg
 
 with Path("config.yaml").open() as f:
     config = yaml.safe_load(f)
 forcefield = "OPLS"
 
-vdw_defs = {1: 90, 2: 91}
+vdw_defs: dict[int, int] = {1: 90, 2: 91}
 
 graphite = mg.molecules.Graphene()
 sim = mg.Crystal(graphite, [40, 30, 1])
@@ -66,17 +67,17 @@ for i in [
     )
     mg.Parameterise(next_layer, vdw_defs)
     sim = mg.Combine(sim, next_layer)
-"""
-for vector in [[4,10,10],[6,65,22],[15,40,10],[11,14,25],[10,70,10],[19,67,13]]:
-    motif = Hexagon_Graphene(config,forcefield,8)
-    new_flake = Crystal(motif,config,forcefield,[1,1,1])
-    new_flake.coords = new_flake.coords + np.array((
-        vector[0] * 2*(3**0.5) * config[forcefield]['CC'],
-        vector[1] * config[forcefield]['CC'],
-        vector[2] * config[forcefield]['layer_gap']))
-    Parameterise(new_flake,vdw_defs)
-    sim = Combine(sim,new_flake)
-"""
+# """
+# for vector in [[4,10,10],[6,65,22],[15,40,10],[11,14,25],[10,70,10],[19,67,13]]:
+#     motif = Hexagon_Graphene(config,forcefield,8)
+#     new_flake = Crystal(motif,config,forcefield,[1,1,1])
+#     new_flake.coords = new_flake.coords + np.array((
+#         vector[0] * 2*(3**0.5) * config[forcefield]['CC'],
+#         vector[1] * config[forcefield]['CC'],
+#         vector[2] * config[forcefield]['layer_gap']))
+#     Parameterise(new_flake,vdw_defs)
+#     sim = Combine(sim,new_flake)
+# """
 
 
 name = "graphene"

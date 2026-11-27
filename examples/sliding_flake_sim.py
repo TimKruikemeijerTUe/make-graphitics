@@ -3,9 +3,10 @@
 
 from pathlib import Path
 
-import makegraphitics as mg
 import numpy as np
 import yaml
+
+import makegraphitics as mg
 
 with Path("config.yaml").open() as f:
     config = yaml.safe_load(f)

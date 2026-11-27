@@ -6,7 +6,7 @@ import makegraphitics as mg
 R = 40
 motif = mg.molecules.Hexagon_Graphene(R)
 flake = mg.Crystal(motif, [1, 1, 1])
-vdw_defs = {1: 90, 2: 91}
+vdw_defs: dict[int, int] = {1: 90, 2: 91}
 
 mg.Parameterise(flake, vdw_defs)
 
