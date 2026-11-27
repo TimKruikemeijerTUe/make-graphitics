@@ -15,7 +15,7 @@ Available structures:
 
 Output:
 - .xyz
-- lammps data file
+- LAMMPS data file
 
 Automatically parameterise by forcefields:
 - OPLS
@@ -24,35 +24,28 @@ Automatically parameterise by forcefields:
 
 ## Install
 
-Clone this repository, create a new conda environment using graphene-env.yml, and install using python3
+Clone this repository and install with pip (or alternative).
 ```
 git clone https://github.com/sntioudis/make-graphitics
 cd make-graphitics
-conda env create -f graphene-env.yml
-conda activate make_graphitics
-pip3 install .
-```
-
-Always test before use and report any unexpected behaviour
-```
-pytest
+python -m pip install .
 ```
 
 ## Examples
 
-See the scripts in the `examples/` directory for a number of sample structures.
+See the scripts in the [examples](./examples/) directory for a number of sample structures.
 
-1) Make a rectangular graphene sheet that extends through periodic boundaries. Parameterised with OPLS and outputs to .xyz for easy viewing with VMD and a LAMMPS data file.
+1) Make a rectangular graphene sheet that extends through periodic boundaries. [graphene_sheet.py](examples/graphene_sheet.py) is parameterised with OPLS and outputs to `.xyz` for easy viewing with VMD and a LAMMPS data file.
 ```
-python3 graphene_sheet.py
+python examples/graphene_sheet.py
 ```
-The size of the sheet can be specified in `graphene_sheet.py`.
+The size of the sheet can be specified in [graphene_sheet.py](examples/graphene_sheet.py).
 
-2) Make a hexagonal flake of graphene oxide. Parameterised with OPLS and outputs to .xyz for easy viewing with VMD and a LAMMPS data file.
+2) Make a hexagonal flake of graphene oxide. [GO_flake.py](examples/GO_flake.py) is parameterised with OPLS and outputs to `.xyz` for easy viewing with VMD and a LAMMPS data file.
 ```
-python3 GO_flake.py
+python examples/GO_flake.py
 ```
-There are several tunable parameters in `GO_flake.py` that you may be interested in. Including:
+There are several tunable parameters in [GO_flake.py](examples/GO_flake.py) that you may be interested in. Including:
 - flake radius
 - C/O target ratio, `ratio`
 - Rate at which new nodes are added, `new_island_freq`
@@ -76,13 +69,13 @@ The Oxidiser takes a graphitic structure and attempts to oxidise it by the proce
 
 ## Notes on Parameterisation
 
-Not all the bonded interactions that can occur in graphene oxide are included in the OPLS parameterisation. We make some necessary like for like atom-type substitutions to get around this problem. It is not ideal but common practice in molecular dynamics. The substitutions used are output after a parameterisation step. Each substitution line outputs the original atom types, the atom types used to parameterise them, and a summary string that you can use to find in the script `makegraphitics/params.py`. Substitutions keep atom types as close to the original as possible,e.g. replaces an aromatic C with an alkene C, which are both sp2 carbon atoms.
+Not all the bonded interactions that can occur in graphene oxide are included in the OPLS parameterisation. We make some necessary like for like atom-type substitutions to get around this problem. It is not ideal but common practice in molecular dynamics. The substitutions used are output after a parameterisation step. Each substitution line outputs the original atom types, the atom types used to parameterise them, and a summary string that you can use to find in the script [makegraphitics/params.py](makegraphitics/params.py). Substitutions keep atom types as close to the original as possible,e.g. replaces an aromatic C with an alkene C, which are both sp2 carbon atoms.
 
 ## More structure examples
 
-More examples of building structures with this script are in the `examples` directory.
+More examples of building structures with this script are in the [examples](./examples/) directory.
 
-Note that different structures can be combined into one simulation object with `Combine`. Also coordinates can be manipulated before writing to a LAMMPS file. An example of this is shown in `peel_sim.py`.
+Note that different structures can be combined into one simulation object with `Combine`. Also coordinates can be manipulated before writing to a LAMMPS file. An example of this is shown in [peel_simulation.py](./examples/peel_simulation.py).
 
 # Citing
 
@@ -145,7 +138,7 @@ There are 4 public forks:
 The last fork is forked to get this repo.
 
 # TODO
-- [ ] Harden paths using pathlib
+- [x] Harden paths using pathlib
 - [ ] Add type hints
 - [ ] Better error throwing
 - [ ] Remove dead code and comments
