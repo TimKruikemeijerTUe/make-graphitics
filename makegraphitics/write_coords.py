@@ -151,7 +151,7 @@ class Writer:
                     + "\n ",  # z
                 )
 
-            print("Coords written to " + filename)
+            print("Coords written to " + str(filename))
 
     def write_lammps(self, filename: str | Path = "data.lammps") -> None:
         # atom_type full
@@ -351,4 +351,4 @@ class Writer:
                         + " \n",
                     )
 
-            print("Coords written to " + filename)
+            print("Coords written to " + str(filename))
