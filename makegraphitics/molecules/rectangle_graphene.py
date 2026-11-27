@@ -9,7 +9,7 @@ from .base import Molecule
 
 
 class Rectangle_Graphene(Molecule):
-    def __init__(self, x_length: float, y_length: float, forcefield="OPLS"):
+    def __init__(self, x_length: float, y_length: float, forcefield: str = "OPLS"):
         # zigzag edges run along the x axis
         # armchair edges run along the y axis
         config = self.crystal_params()
@@ -18,8 +18,8 @@ class Rectangle_Graphene(Molecule):
         self.CH: float = config[forcefield]["CH"]
         self.layer_gap: float = config[forcefield]["layer_gap"]
 
-        self.x_length = x_length
-        self.y_length = y_length
+        self.x_length: float = x_length
+        self.y_length: float = y_length
         x_unit_length: float = 2.0 * self.CC * cos(pi / 6.0)
         y_unit_length: float = 1.5 * self.CC
 
@@ -124,7 +124,7 @@ class Rectangle_Graphene(Molecule):
         self,
         lattice_dimensions: list[int],
         q: float,
-    ) -> list[np.float64]:
+    ) -> list[float]:
         atom_charges = np.zeros(self.natoms)
         # zigzag carbons
         for col in range(self.x):

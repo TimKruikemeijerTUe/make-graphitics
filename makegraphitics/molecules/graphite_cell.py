@@ -10,7 +10,7 @@ from .base import Molecule
 
 class Graphite(Molecule):
     # Handling AB graphite with orthorhombic unit cell (8 atom)
-    def __init__(self, forcefield="OPLS"):
+    def __init__(self, forcefield: str = "OPLS"):
         config = self.crystal_params()
 
         self.CC: float = config[forcefield]["CC"]

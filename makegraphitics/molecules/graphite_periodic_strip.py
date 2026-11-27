@@ -11,11 +11,13 @@ from .base import Molecule
 class GraphiteStrip(Molecule):
     # Handling AB graphite with orthorhombic unit cell (8 atom)
     # zig zag edges
-    def __init__(self, config, forcefield, length):
+    def __init__(self, forcefield: str, length: float):
+        config = self.crystal_params()
+
         self.CC: float = config[forcefield]["CC"]
         self.CH: float = config[forcefield]["CH"]
         self.layer_gap: float = config[forcefield]["layer_gap"]
-        self.length = length
+        self.length: float = length
 
     # orthorhombic unitcell lattice parameters
     def cell_shape(self) -> list[float]:

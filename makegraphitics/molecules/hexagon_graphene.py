@@ -9,13 +9,13 @@ from .base import Molecule
 
 
 class Hexagon_Graphene(Molecule):
-    def __init__(self, radius, forcefield="OPLS"):
+    def __init__(self, radius: float, forcefield: str = "OPLS"):
         config = self.crystal_params()
 
         self.CC: float = config[forcefield]["CC"]
         self.CH: float = config[forcefield]["CH"]
         self.layer_gap: float = config[forcefield]["layer_gap"]
-        self.order = int(
+        self.order = int(  # How to int?
             (radius + (sqrt(3) / 2) * (self.CC - self.CH)) / (self.CC * sqrt(3)),
         )
         self.radius: float = self.order * self.CC * sqrt(3)

@@ -9,15 +9,15 @@ from .base import Molecule
 
 
 class Hexagon_Graphene_Sheet(Molecule):
-    def __init__(self, nx, ny, forcefield="OPLS"):
+    def __init__(self, nx: int, ny: int, forcefield: str = "OPLS"):
 
         config = self.crystal_params()
 
         self.CC: float = config[forcefield]["CC"]
         self.layer_gap: float = config[forcefield]["layer_gap"]
 
-        self.nx = nx
-        self.ny = ny
+        self.nx: int = nx
+        self.ny: int = ny
 
         self.a: float = sqrt(3.0) * self.CC
 
