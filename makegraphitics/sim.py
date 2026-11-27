@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 
-import os
+from pathlib import Path
 
 import numpy as np
 import yaml
@@ -79,6 +79,10 @@ class Sim:
             print("WARNING: charges do not sum to zero")
             np.sum(self.atom_charges)
 
-    def crystal_params(self):
-        path = os.path.dirname(__file__) + "/params/"
-        return yaml.load(open(path + "config.yaml"), Loader=yaml.FullLoader)
+    def crystal_params(self) -> dict[str, dict]:
+        path: Path = Path(__file__).resolve().parent / "params" / "config.yaml"
+
+        with path.open() as config_file:
+            config: dict[str, dict] = yaml.safe_load(config_file)
+
+        return config

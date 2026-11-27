@@ -3,9 +3,11 @@
 
 import numpy as np
 
+from makegraphitics.sim import Sim
+
 
 class Writer:
-    def __init__(self, sim, system_name="comment line"):
+    def __init__(self, sim: Sim, system_name="comment line"):
         # Takes a numpy 3xN array of atom coordinates and outputs
         # them in different formats for viewing/modelling
         self.coords = sim.coords
@@ -48,10 +50,7 @@ class Writer:
         for type_list in type_lists:
             maxlabel = max(getattr(self, type_list + "_labels"))
             coeff = type_lists[type_list]
-            if hasattr(sim, coeff):
-                maxcoeff = max(getattr(self, coeff))
-            else:
-                maxcoeff = 0
+            maxcoeff = max(getattr(self, coeff)) if hasattr(sim, coeff) else 0
             setattr(self, "n" + type_list + "_types", max(maxcoeff, maxlabel))
 
     def write_xyz(self, filename="out.xyz", option="w"):

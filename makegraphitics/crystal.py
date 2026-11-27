@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 
 
+from makegraphitics.molecules import Molecule
+
 from .connector import Connector
 from .lattice import Lattice
 from .sim import Sim
 
 
 class Crystal(Sim):
-    def __init__(self, molecule, lattice_dimensions, forcefield="OPLS"):
+    def __init__(self, molecule: Molecule, lattice_dimensions, forcefield="OPLS"):
 
-        self.molecule = molecule
+        self.molecule: Molecule = molecule
         self.config = self.crystal_params()
         if forcefield:
             self.forcefield = forcefield
@@ -25,8 +27,8 @@ class Crystal(Sim):
         self.cell_coords = self.molecule.cell_coords()
         return Lattice(self.molecule.cell_shape())
 
-    def determine_lattice(self, lattice_dimensions):
-        if not lattice_dimensions:
+    def determine_lattice(self, lattice_dimensions: list[int] | str | None):
+        if not lattice_dimensions:  # TODO Support None str
             return [1, 1, 1]
         if lattice_dimensions == "vdw":
             return self.lattice.lattice_size_vdw(self.config["system"]["vdw_cutoff"])
