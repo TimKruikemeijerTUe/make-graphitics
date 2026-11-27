@@ -263,7 +263,14 @@ class Oxidiser(Reactor):
             # outputs
             if not self.Noxygens % 20:
                 oxygens_to_add = int(self.Ncarbons / self.target_ratio)
-                print(self.Noxygens, "/", oxygens_to_add, "\toxygens added\t", nodes, "nodes")
+                print(
+                    self.Noxygens,
+                    "/",
+                    oxygens_to_add,
+                    "\toxygens added\t",
+                    nodes,
+                    "nodes",
+                )
             if self.video_xyz and not self.Noxygens % self.video_xyz:
                 self.output_snapshot(crystal)
             if self.video_lammps and not self.Noxygens % self.video_lammps:
@@ -284,7 +291,9 @@ class Oxidiser(Reactor):
         print("C/O = ", self.Ncarbons, "/", self.Noxygens, "=", self.ratio())
 
     def ratio(self):
-        ratio = float("inf") if self.Noxygens == 0 else float(self.Ncarbons) / self.Noxygens
+        ratio = (
+            float("inf") if self.Noxygens == 0 else float(self.Ncarbons) / self.Noxygens
+        )
         return ratio
 
     def find_12_neighbours(self, crystal, i, j):
@@ -296,7 +305,9 @@ class Oxidiser(Reactor):
         first_neighbours = [n + 1 for n in first_neighbours]
         first_neighbours = set(first_neighbours) - {i, j}
         if len(first_neighbours) != expected_first_neighbours:
-            raise ValueError(f"Not enough first neighbours: {i=} {j=} {first_neighbours=}")
+            raise ValueError(
+                f"Not enough first neighbours: {i=} {j=} {first_neighbours=}"
+            )
 
         second_neighbours = set()
         for atom in first_neighbours:
@@ -307,7 +318,9 @@ class Oxidiser(Reactor):
         second_neighbours = {n + 1 for n in second_neighbours}
         second_neighbours = second_neighbours - first_neighbours - {i, j}
         if len(second_neighbours) != expected_second_neighbours:
-            raise ValueError(f"Not enough second neighbours: {i=} {j=} {second_neighbours=}")
+            raise ValueError(
+                f"Not enough second neighbours: {i=} {j=} {second_neighbours=}"
+            )
 
         return list(first_neighbours) + list(second_neighbours)
 
@@ -762,7 +775,15 @@ class Oxidiser(Reactor):
                         removed += 1
                         OH_added_cycle += 1
 
-            print("cycle: islands removed", removed, " with ", epoxy_added_cycle, " epoxy and ", OH_added_cycle, " OH")
+            print(
+                "cycle: islands removed",
+                removed,
+                " with ",
+                epoxy_added_cycle,
+                " epoxy and ",
+                OH_added_cycle,
+                " OH",
+            )
             OH_added += OH_added_cycle
             epoxy_added += epoxy_added_cycle
 

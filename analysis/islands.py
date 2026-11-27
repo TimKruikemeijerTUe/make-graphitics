@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+### TODO
+### Currently dead code
 
 from math import pi
 
@@ -38,7 +40,9 @@ class Island:
 
 def build_bond_network(bonds, atom_types):
     N = len(atom_types)
-    bond_network = {i + 1: {"type": type_, "bonded_to": []} for i, type_ in enumerate(atom_types)}
+    bond_network = {
+        i + 1: {"type": type_, "bonded_to": []} for i, type_ in enumerate(atom_types)
+    }
     for bond in bonds:
         bond_network[bond[0]]["bonded_to"] += [bond[1]]
         bond_network[bond[1]]["bonded_to"] += [bond[0]]
@@ -239,15 +243,22 @@ def write_gnuplot(islands):
                 break
             f.write("set object " + str(i + 1) + " polygon from \\\n")
             coords = list(island.boundary.exterior.coords)
-            f.writelines("\t" + str(point[0]) + "," + str(point[1]) + " to \\\n" for point in coords)
+            f.writelines(
+                "\t" + str(point[0]) + "," + str(point[1]) + " to \\\n"
+                for point in coords
+            )
             f.write("\t" + str(coords[-1][0]) + "," + str(coords[-1][1]) + " \n")
             f.write(
-                "set object " + str(i + 1) + " fc rgb '#000000' fillstyle solid lw 0\n\n",
+                "set object "
+                + str(i + 1)
+                + " fc rgb '#000000' fillstyle solid lw 0\n\n",
             )
     # write coords of all island atoms
     with open("island_coords.dat", "w") as f:
         for island in islands:
-            f.writelines(str(coord[0]) + "\t " + str(coord[1]) + "\n" for coord in island.coords)
+            f.writelines(
+                str(coord[0]) + "\t " + str(coord[1]) + "\n" for coord in island.coords
+            )
     # draw circles of an island's approximate area
     with open("island_area_circle.dat", "w") as f:
         for island in islands:

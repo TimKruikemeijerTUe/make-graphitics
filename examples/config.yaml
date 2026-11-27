@@ -18,7 +18,7 @@ OPLS:
     CC: 1.4148         # OPLS
 #    layer_gap: 3.3827
     layer_gap: 3.4827
-    CH: 1.077 
+    CH: 1.077
     dq: 0.115
 
 AMBER:
@@ -31,7 +31,7 @@ COMPASS:
     CC: 1.3913          # COMPASS
     layer_gap: 3.3548
     CH: 1.070
-    dq: 0.1268 
+    dq: 0.1268
 
 Driedling:
     CC: 1.3838          # Driedling

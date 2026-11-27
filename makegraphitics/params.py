@@ -28,12 +28,19 @@ class Parameterise:
         self.type_defs = {}
         for label in self.vdw_defs:
             vdw = self.vdw_defs[label]
-            self.type_defs[label] = self.vdw_type["type"][self.vdw_type["vdw"].index(vdw)]
+            self.type_defs[label] = self.vdw_type["type"][
+                self.vdw_type["vdw"].index(vdw)
+            ]
         print("Atom label -> OPLS vdw definitions: \t", self.vdw_defs)
         print("Atom label -> OPLS type definitions: \t", self.type_defs)
 
         try:
-            crystal.bond_types, crystal.angle_types, crystal.dihedral_types, crystal.improper_types
+            (
+                crystal.bond_types,
+                crystal.angle_types,
+                crystal.dihedral_types,
+                crystal.improper_types,
+            )
         except AttributeError:
             crystal.generate_connections()
         crystal.bond_coeffs = self.match_bonds(crystal.bond_types)

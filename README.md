@@ -10,11 +10,11 @@ Available structures:
 - Hexagonal graphene flake
 - Rectangular graphene flake
 - Rectangular periodic graphene sheet (no edges)
-- Periodic graphite 
+- Periodic graphite
 - Graphene and graphite oxide
 
 Output:
-- .xyz 
+- .xyz
 - lammps data file
 
 Automatically parameterise by forcefields:
@@ -58,7 +58,7 @@ There are several tunable parameters in `GO_flake.py` that you may be interested
 - Rate at which new nodes are added, `new_island_freq`
 - output snapshots of the oxidation process every N steps with `video_xyz=N`. Viewed in VMD with `topo readvarxyz out.xyz`
 
-## Notes on the Oxidiser 
+## Notes on the Oxidiser
 
 The Oxidiser takes a graphitic structure and attempts to oxidise it by the process described in (Yang, Angewandte Chemie, 2014; Sinclair, 2019). The algorithm proceeds as follows:
 
@@ -76,7 +76,7 @@ The Oxidiser takes a graphitic structure and attempts to oxidise it by the proce
 
 ## Notes on Parameterisation
 
-Not all the bonded interactions that can occur in graphene oxide are included in the OPLS parameterisation. We make some necessary like for like atom-type substitutions to get around this problem. It is not ideal but common practice in molecular dynamics. The substitutions used are output after a parameterisation step. Each substitution line outputs the original atom types, the atom types used to parameterise them, and a summary string that you can use to find in the script `makegraphitics/params.py`. Substitutions keep atom types as close to the original as possible,e.g. replaces an aromatic C with an alkene C, which are both sp2 carbon atoms. 
+Not all the bonded interactions that can occur in graphene oxide are included in the OPLS parameterisation. We make some necessary like for like atom-type substitutions to get around this problem. It is not ideal but common practice in molecular dynamics. The substitutions used are output after a parameterisation step. Each substitution line outputs the original atom types, the atom types used to parameterise them, and a summary string that you can use to find in the script `makegraphitics/params.py`. Substitutions keep atom types as close to the original as possible,e.g. replaces an aromatic C with an alkene C, which are both sp2 carbon atoms.
 
 ## More structure examples
 

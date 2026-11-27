@@ -57,7 +57,13 @@ class Writer:
         with open(filename, option) as outfile:
             outfile.write(str(len(self.coords)) + "\n" + self.system_name + "\n")
             for i in range(len(self.coords)):
-                xyz = str(self.coords[i][0]) + " " + str(self.coords[i][1]) + " " + str(self.coords[i][2])
+                xyz = (
+                    str(self.coords[i][0])
+                    + " "
+                    + str(self.coords[i][1])
+                    + " "
+                    + str(self.coords[i][2])
+                )
                 if hasattr(self, "masses"):
                     try:
                         mass = self.masses[self.atom_labels[i]]
@@ -116,7 +122,10 @@ class Writer:
             )
             if hasattr(self, "masses"):
                 outfile.write("\n Masses \n \n")
-                outfile.writelines(str(reax_types[mass]) + "\t" + str(mass) + "\n" for mass in reax_types)
+                outfile.writelines(
+                    str(reax_types[mass]) + "\t" + str(mass) + "\n"
+                    for mass in reax_types
+                )
 
             outfile.write("\n Atoms \n \n")
 
@@ -185,25 +194,42 @@ class Writer:
             )
             if hasattr(self, "masses"):
                 outfile.write("\n Masses \n \n")
-                outfile.writelines(str(i) + "\t" + str(self.masses[i]) + "\n" for i in self.masses)
+                outfile.writelines(
+                    str(i) + "\t" + str(self.masses[i]) + "\n" for i in self.masses
+                )
 
             if hasattr(self, "pair_coeffs"):
                 outfile.write("\n Pair Coeffs \n \n")
                 outfile.writelines(
-                    str(i) + "\t" + str(self.pair_coeffs[i][1]) + "\t" + str(self.pair_coeffs[i][2]) + "\n"
+                    str(i)
+                    + "\t"
+                    + str(self.pair_coeffs[i][1])
+                    + "\t"
+                    + str(self.pair_coeffs[i][2])
+                    + "\n"
                     for i in self.pair_coeffs
                 )
 
             if hasattr(self, "bond_coeffs"):
                 outfile.write("\n Bond Coeffs \n \n")
                 outfile.writelines(
-                    str(i) + "\t" + str(self.bond_coeffs[i][1]) + "\t" + str(self.bond_coeffs[i][2]) + "\n"
+                    str(i)
+                    + "\t"
+                    + str(self.bond_coeffs[i][1])
+                    + "\t"
+                    + str(self.bond_coeffs[i][2])
+                    + "\n"
                     for i in self.bond_coeffs
                 )
             if hasattr(self, "angle_coeffs"):
                 outfile.write("\n Angle Coeffs \n \n")
                 outfile.writelines(
-                    str(i) + "\t" + str(self.angle_coeffs[i][1]) + "\t" + str(self.angle_coeffs[i][2]) + "\n"
+                    str(i)
+                    + "\t"
+                    + str(self.angle_coeffs[i][1])
+                    + "\t"
+                    + str(self.angle_coeffs[i][2])
+                    + "\n"
                     for i in self.angle_coeffs
                 )
             if hasattr(self, "dihedral_coeffs"):
@@ -225,7 +251,12 @@ class Writer:
             if hasattr(self, "improper_coeffs"):
                 outfile.write("\n Improper Coeffs \n \n")
                 outfile.writelines(
-                    str(i) + "\t" + str(self.improper_coeffs[i][1]) + "\t" + str(self.improper_coeffs[i][2]) + "\n"
+                    str(i)
+                    + "\t"
+                    + str(self.improper_coeffs[i][1])
+                    + "\t"
+                    + str(self.improper_coeffs[i][2])
+                    + "\n"
                     for i in self.improper_coeffs
                 )
 
