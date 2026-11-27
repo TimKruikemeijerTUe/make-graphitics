@@ -12,31 +12,31 @@ class Hexagon_Graphene(Molecule):
     def __init__(self, radius, forcefield="OPLS"):
         config = self.crystal_params()
 
-        self.CC = config[forcefield]["CC"]
-        self.CH = config[forcefield]["CH"]
-        self.layer_gap = config[forcefield]["layer_gap"]
+        self.CC: float = config[forcefield]["CC"]
+        self.CH: float = config[forcefield]["CH"]
+        self.layer_gap: float = config[forcefield]["layer_gap"]
         self.order = int(
             (radius + (sqrt(3) / 2) * (self.CC - self.CH)) / (self.CC * sqrt(3)),
         )
-        self.radius = self.order * self.CC * sqrt(3)
+        self.radius: float = self.order * self.CC * sqrt(3)
         self.natoms = 0
         for ring in range(self.order):
             self.natoms += ((ring + 1) * 2 - 1) * 6
         self.natoms += self.order * 6  # Hydrogens
 
-    def cell_shape(self):
-        a = 100 + 2 * self.radius
-        b = 100 + 2 * self.radius
-        c = self.layer_gap
+    def cell_shape(self) -> list[float]:
+        a: float = 100 + 2 * self.radius
+        b: float = 100 + 2 * self.radius
+        c: float = self.layer_gap
         return [a, b, c]
 
     def cell_coords(self):
-        CC = self.CC
-        CH = self.CH
-        cos_CC = cos(pi / 6.0) * CC
-        sin_CC = 0.5 * CC
+        CC: float = self.CC
+        CH: float = self.CH
+        cos_CC: float = cos(pi / 6.0) * CC
+        sin_CC: float = 0.5 * CC
 
-        atoms_per_section = self.natoms // 6
+        atoms_per_section: int = self.natoms // 6
         section = np.empty((atoms_per_section, 3))
 
         global atom
@@ -78,8 +78,8 @@ class Hexagon_Graphene(Molecule):
             )
 
         def rotate_vector(section, theta):
-            sint = sin(-theta)
-            cost = cos(theta)
+            sint: float = sin(-theta)
+            cost: float = cos(theta)
             x = cost * section[:, 0] - sint * section[:, 1]
             y = sint * section[:, 0] + cost * section[:, 1]
             z = section[:, 2]
@@ -88,65 +88,71 @@ class Hexagon_Graphene(Molecule):
         coords = np.empty((self.natoms, 3))
         for theta in range(6):
             rotated_section = rotate_vector(section, theta * pi / 3.0)
-            start = theta * atoms_per_section
-            end = (theta + 1) * atoms_per_section
+            start: int = theta * atoms_per_section
+            end: int = (theta + 1) * atoms_per_section
             coords[start:end] = rotated_section
 
         return coords
 
-    def assign_molecules(self, lattice_dimensions):
-        molecule_labels = []
+    def assign_molecules(self, lattice_dimensions: list[int]) -> list[int]:
+        molecule_labels: list[int] = []
         for z in range(lattice_dimensions[2]):
             labels = np.ones(self.natoms, dtype=int)
             molecule_labels.extend(list(labels + z))
         return molecule_labels
 
-    def assign_atom_labels(self, lattice_dimensions):
-        atom_labels = []
-        segment_carbons = [1] * ((self.natoms - (self.order * 6)) // 6)
-        segment_hydrogens = [2] * (self.order)
+    def assign_atom_labels(self, lattice_dimensions: list[int]) -> list[int]:
+        atom_labels: list[int] = []
+        segment_carbons: list[int] = [1] * ((self.natoms - (self.order * 6)) // 6)
+        segment_hydrogens: list[int] = [2] * (self.order)
         for z in range(lattice_dimensions[2]):
             for i in range(6):
-                atom_labels += segment_carbons + segment_hydrogens
+                atom_labels.extend(segment_carbons + segment_hydrogens)
         return atom_labels
 
-    def assign_atom_charges(self, lattice_dimensions, q):
+    def assign_atom_charges(
+        self,
+        lattice_dimensions: list[int],
+        q: float,
+    ) -> list[float]:
         atom_charges = []
         number_of_inner_carbons = 0
         for ring in range(self.order - 1):
             number_of_inner_carbons += (ring + 1) * 2 - 1
-        segment_inner_carbons = [0] * number_of_inner_carbons
-        segment_outer_carbons = [-q] + [0, -q] * (self.order - 1)
-        segment_hydrogens = [q] * self.order
-        segment_charges = segment_inner_carbons + segment_outer_carbons + segment_hydrogens
+        segment_inner_carbons: list[float] = [0.0] * number_of_inner_carbons
+        segment_outer_carbons: list[float] = [-q] + [0, -q] * (self.order - 1)
+        segment_hydrogens: list[float] = [q] * self.order
+        segment_charges: list[float] = (
+            segment_inner_carbons + segment_outer_carbons + segment_hydrogens
+        )
         for z in range(lattice_dimensions[2]):
             for i in range(6):
                 atom_charges += segment_charges
         return atom_charges
 
-    def assign_bonds(self, lattice_dimensions):
+    def assign_bonds(self, lattice_dimensions: list[int]):
         segment_bonds = []
-        natoms_section = self.natoms // 6
+        natoms_section: int = self.natoms // 6
         natoms_passed = 0
         for ring in range(1, self.order):
-            natoms_ring = (ring + 1) * 2 - 1
+            natoms_ring: int = (ring + 1) * 2 - 1
             for branch in range(ring):
-                b1 = natoms_passed + 1 + branch * 2
-                b2 = b1 + natoms_ring - 1
+                b1: int = natoms_passed + 1 + branch * 2
+                b2: int = b1 + natoms_ring - 1
                 segment_bonds += [[b1, b2]]
                 segment_bonds += [[b2, b2 - 1]]
                 segment_bonds += [[b2, b2 + 1]]
             natoms_passed += ring * 2 - 1
 
         for i in range(self.order):
-            H = natoms_section - i
-            C = natoms_section - self.order - (i * 2)
+            H: int = natoms_section - i
+            C: int = natoms_section - self.order - (i * 2)
             segment_bonds += [[C, H]]
 
         last_on_ring = 0
         for i in range(self.order):
             last_on_ring += i * 2 + 1
-            first_on_ring = last_on_ring - (i * 2)
+            first_on_ring: int = last_on_ring - (i * 2)
             segment_bonds += [[last_on_ring, first_on_ring + natoms_section]]
 
         segment_bonds = np.array(segment_bonds)
@@ -165,9 +171,11 @@ class Hexagon_Graphene(Molecule):
 
         return bonds
 
-    def connection_types(self):
-        bond_types = [[1, 1], [1, 2]]
-        angle_types = [[1, 1, 1], [1, 1, 2]]
-        dihedral_types = [[1, 1, 1, 1], [1, 1, 1, 2], [2, 1, 1, 2]]
-        improper_types = [[1, 1, 1, 1], [1, 1, 1, 2]]
+    def connection_types(
+        self,
+    ) -> tuple[list[list[int]], list[list[int]], list[list[int]], list[list[int]]]:
+        bond_types: list[list[int]] = [[1, 1], [1, 2]]
+        angle_types: list[list[int]] = [[1, 1, 1], [1, 1, 2]]
+        dihedral_types: list[list[int]] = [[1, 1, 1, 1], [1, 1, 1, 2], [2, 1, 1, 2]]
+        improper_types: list[list[int]] = [[1, 1, 1, 1], [1, 1, 1, 2]]
         return bond_types, angle_types, dihedral_types, improper_types

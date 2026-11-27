@@ -13,21 +13,21 @@ class Hexagon_Graphene_Sheet(Molecule):
 
         config = self.crystal_params()
 
-        self.CC = config[forcefield]["CC"]
-        self.layer_gap = config[forcefield]["layer_gap"]
+        self.CC: float = config[forcefield]["CC"]
+        self.layer_gap: float = config[forcefield]["layer_gap"]
 
         self.nx = nx
         self.ny = ny
 
-        self.a = sqrt(3.0) * self.CC
+        self.a: float = sqrt(3.0) * self.CC
 
-        self.natoms = 2 * self.nx * self.ny
+        self.natoms: int = 2 * self.nx * self.ny
 
     # ----------------------------------------------------------
     # Cell (orthogonal box)
     # ----------------------------------------------------------
 
-    def cell_shape(self):
+    def cell_shape(self) -> list[float]:
         return [
             self.a * self.nx,
             1.5 * self.CC * self.ny,
@@ -42,7 +42,7 @@ class Hexagon_Graphene_Sheet(Molecule):
 
         coords = []
 
-        CC = self.CC
+        CC: float = self.CC
 
         a1 = np.array([sqrt(3.0) * CC, 0.0, 0.0])
         a2 = np.array([sqrt(3.0) / 2.0 * CC, 3.0 / 2.0 * CC, 0.0])
@@ -64,8 +64,8 @@ class Hexagon_Graphene_Sheet(Molecule):
     # Molecule labels
     # ----------------------------------------------------------
 
-    def assign_molecules(self, lattice_dimensions):
-        molecule_labels = []
+    def assign_molecules(self, lattice_dimensions: list[int]) -> list[int]:
+        molecule_labels: list[int] = []
         for z in range(lattice_dimensions[2]):
             labels = np.ones(self.natoms, dtype=int)
             molecule_labels.extend(list(labels + z))
@@ -75,8 +75,8 @@ class Hexagon_Graphene_Sheet(Molecule):
     # Atom types
     # ----------------------------------------------------------
 
-    def assign_atom_labels(self, lattice_dimensions):
-        atom_labels = []
+    def assign_atom_labels(self, lattice_dimensions: list[int]) -> list[int]:
+        atom_labels: list[int] = []
         for z in range(lattice_dimensions[2]):
             atom_labels += [1] * self.natoms
         return atom_labels
@@ -85,8 +85,12 @@ class Hexagon_Graphene_Sheet(Molecule):
     # Charges
     # ----------------------------------------------------------
 
-    def assign_atom_charges(self, lattice_dimensions, q):
-        atom_charges = []
+    def assign_atom_charges(
+        self,
+        lattice_dimensions: list[int],
+        q: float,
+    ) -> list[float]:
+        atom_charges: list[float] = []
         for z in range(lattice_dimensions[2]):
             atom_charges += [0.0] * self.natoms
         return atom_charges
@@ -95,7 +99,7 @@ class Hexagon_Graphene_Sheet(Molecule):
     # Bonds (analytical periodic graphene topology)
     # ----------------------------------------------------------
 
-    def assign_bonds(self, lattice_dimensions):
+    def assign_bonds(self, lattice_dimensions: list[int]):
 
         bonds = []
 
@@ -127,7 +131,7 @@ class Hexagon_Graphene_Sheet(Molecule):
     # Angles
     # ----------------------------------------------------------
 
-    def assign_angles(self, lattice_dimensions):
+    def assign_angles(self, lattice_dimensions: list[int]):
 
         bonds = self.assign_bonds(lattice_dimensions)
 
@@ -150,10 +154,10 @@ class Hexagon_Graphene_Sheet(Molecule):
     # No torsions needed
     # ----------------------------------------------------------
 
-    def assign_dihedrals(self, lattice_dimensions):
+    def assign_dihedrals(self, lattice_dimensions: list[int]):
         return np.empty((0, 4), dtype=int)
 
-    def assign_impropers(self, lattice_dimensions):
+    def assign_impropers(self, lattice_dimensions: list[int]):
         return np.empty((0, 4), dtype=int)
 
     # ----------------------------------------------------------
@@ -161,9 +165,9 @@ class Hexagon_Graphene_Sheet(Molecule):
     # ----------------------------------------------------------
 
     def connection_types(self):
-        bond_types = [[1, 1]]
-        angle_types = [[1, 1, 1]]
-        dihedral_types = []
+        bond_types: list[list[int]] = [[1, 1]]
+        angle_types: list[list[int]] = [[1, 1, 1]]
+        dihedral_types = []  # TODO Implement?
         improper_types = []
 
         return bond_types, angle_types, dihedral_types, improper_types
