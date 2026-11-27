@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 
 
-from pathlib import Path
-
 import numpy as np
-import yaml
 
 from .connector import Connector
 
@@ -67,7 +64,7 @@ class Sim:
             bond_graph[bond[1] - 1].add(bond[0] - 1)
         return bond_graph
 
-    def bonded_to(self, centre):
+    def bonded_to(self, centre: int) -> list[int]:
         return list(self.bond_graph[centre])
 
     def validate(self):
@@ -78,11 +75,3 @@ class Sim:
         if abs(np.sum(self.atom_charges)) > 0.01:
             print("WARNING: charges do not sum to zero")
             np.sum(self.atom_charges)
-
-    def crystal_params(self) -> dict[str, dict]:
-        path: Path = Path(__file__).resolve().parent / "params" / "config.yaml"
-
-        with path.open() as config_file:
-            config: dict[str, dict] = yaml.safe_load(config_file)
-
-        return config

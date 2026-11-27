@@ -1,26 +1,32 @@
 #!/usr/bin/env python3
 
 
+from typing import TYPE_CHECKING
+
 from makegraphitics.molecules import Molecule
 
 from .connector import Connector
 from .lattice import Lattice
 from .sim import Sim
 
+if TYPE_CHECKING:
+    from numpy import float64
+    from numpy.typing import NDArray
+
 
 class Crystal(Sim):
     def __init__(
         self,
         molecule: Molecule,
-        lattice_dimensions,
+        lattice_dimensions: list[int],
         forcefield: str = "OPLS",
     ) -> None:
 
         self.molecule: Molecule = molecule
-        self.config = self.crystal_params()
+        self.config = self.molecule.crystal_params()
         self.forcefield: str = forcefield
         self.lattice: Lattice = self.init_lattice()
-        self.lattice_dimensions = self.determine_lattice(lattice_dimensions)
+        self.lattice_dimensions: list[int] = self.determine_lattice(lattice_dimensions)
         self.generate_structure()
         self.generate_bonds()
         self.generate_connections()
@@ -29,8 +35,12 @@ class Crystal(Sim):
         self.cell_coords = self.molecule.cell_coords()
         return Lattice(self.molecule.cell_shape())
 
-    def determine_lattice(self, lattice_dimensions: list[int] | str | None):
-        if not lattice_dimensions:  # TODO Support None str
+    def determine_lattice(
+        self,
+        lattice_dimensions: list[int] | str | None,
+    ) -> list[int]:
+        # TODO Reason for existence?
+        if not lattice_dimensions:
             return [1, 1, 1]
         if lattice_dimensions == "vdw":
             return self.lattice.lattice_size_vdw(self.config["system"]["vdw_cutoff"])
@@ -49,7 +59,9 @@ class Crystal(Sim):
             self.cell_coords,
             self.lattice_points,
         )
-        self.box_dimensions = self.lattice.system_size(self.lattice_dimensions)
+        self.box_dimensions: NDArray[float64] = self.lattice.system_size(
+            self.lattice_dimensions,
+        )
         self.molecule_labels: list[int] = self.molecule.assign_molecules(
             self.lattice_dimensions,
         )

@@ -2,6 +2,8 @@
 
 
 import numpy as np
+from numpy import float64
+from numpy.typing import NDArray
 
 
 class Lattice:
@@ -9,41 +11,39 @@ class Lattice:
         self.cell_dimensions: list[float] = cell_dimensions
 
     def lattice_size_vdw(self, vdw_cutoff: float) -> list[int]:
-        # Will result in a cell at least as big as 2 * vdw_cutoff
-        # in all directions
-        Nlattice_points = []
+        # Will result in a cell at least as big as 2 * vdw_cutoff in all directions
+        N_lattice_points: list[int] = []
         for axis in self.cell_dimensions:
-            Npoints_on_axis = int(np.ceil((2 * vdw_cutoff) / axis))
-            Nlattice_points.append(Npoints_on_axis)
-        return Nlattice_points
+            N_points_on_axis = int(np.ceil((2 * vdw_cutoff) / axis))
+            N_lattice_points.append(N_points_on_axis)
+        return N_lattice_points
 
     def lattice_size_layers(self, vdw_cutoff: float, N_layers: int) -> list[int]:
-        # Define a cell as big as 2 * vdw_cutoff in x y direction
-        # and a specified number of cells in z
-        Nlattice_points = []
-        Nlattice_points.append(int(np.ceil(2 * vdw_cutoff / self.cell_dimensions[0])))
-        Nlattice_points.append(int(np.ceil(2 * vdw_cutoff / self.cell_dimensions[1])))
-        Nlattice_points.append(N_layers)
-        return Nlattice_points
+        # Define a cell as big as 2 * vdw_cutoff in x y direction and a specified number of cells in z
+        N_lattice_points: list[int] = []
+        N_lattice_points.append(int(np.ceil(2 * vdw_cutoff / self.cell_dimensions[0])))
+        N_lattice_points.append(int(np.ceil(2 * vdw_cutoff / self.cell_dimensions[1])))
+        N_lattice_points.append(N_layers)
+        return N_lattice_points
 
-    def create_lattice_points(self, Nlattice_points):
+    def create_lattice_points(self, N_lattice_points: list[int]):
         a, b, c = self.cell_dimensions
         lattice_points = []
-        for x in range(Nlattice_points[0]):
-            for y in range(Nlattice_points[1]):
-                for z in range(Nlattice_points[2]):
-                    point = [x * a, y * b, z * c]
+        for x in range(N_lattice_points[0]):
+            for y in range(N_lattice_points[1]):
+                for z in range(N_lattice_points[2]):
+                    point: list[float] = [x * a, y * b, z * c]
                     lattice_points.append(point)
         lattice_points = np.array(lattice_points)
         return lattice_points
 
     def cell_onto_lattice(self, cell_coords, lattice_points):
-        N_atoms = len(cell_coords) * len(lattice_points)
+        N_atoms: int = len(cell_coords) * len(lattice_points)
         atoms = np.empty([N_atoms, 3], float)
         # counter = 0
         for i, lattice_point in enumerate(lattice_points):
-            start = i * len(cell_coords)
-            end = (i + 1) * len(cell_coords)
+            start: int = i * len(cell_coords)
+            end: int = (i + 1) * len(cell_coords)
             atoms[start:end] = np.array(cell_coords) + np.array(lattice_point)
             # for atom in cell_coords:
             #    new_atom = np.array(atom) + np.array(lattice_point)
@@ -51,7 +51,9 @@ class Lattice:
             #    counter += 1
         return atoms
 
-    def system_size(self, Nlattice_points):
-        box_vectors = np.array(Nlattice_points) * np.array(self.cell_dimensions)
-        box_dimensions = np.vstack((np.zeros(3), box_vectors)).transpose()
+    def system_size(self, N_lattice_points: list[int]) -> NDArray[float64]:
+        box_vectors = np.array(N_lattice_points) * np.array(self.cell_dimensions)
+        box_dimensions: NDArray[float64] = np.vstack(
+            (np.zeros(3), box_vectors),
+        ).transpose()
         return box_dimensions
