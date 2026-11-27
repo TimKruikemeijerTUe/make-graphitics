@@ -8,16 +8,16 @@ import yaml
 
 config = yaml.load(open("config.yaml"), Loader=yaml.FullLoader)
 forcefield = "OPLS"
-x_length = 20
-y_length = 20
+x_length: int = 20
+y_length: int = 20
 
 # calculate array of unit cells to make sheet
 # unit cell is the orthorhombic unit cell of graphene
-unit_cell_x = 2.0 * config[forcefield]["CC"] * cos(pi / 6.0)
-unit_cell_y = 3.0 * config[forcefield]["CC"]
-x_cells = int(x_length / unit_cell_x)
-y_cells = int(y_length / unit_cell_y)
-layout = [x_cells, y_cells, 1]  # make an array of unit cells with this dimension
+unit_cell_x: float = 2.0 * config[forcefield]["CC"] * cos(pi / 6.0)
+unit_cell_y: float = 3.0 * config[forcefield]["CC"]
+x_cells: int = int(x_length / unit_cell_x)
+y_cells: int = int(y_length / unit_cell_y)
+layout: list[int] = [x_cells, y_cells, 1]  # make unit cell array with this dimension
 
 motif = mg.molecules.Graphene(forcefield=forcefield)
 sheet = mg.Crystal(motif, layout)
