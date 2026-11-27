@@ -2,12 +2,14 @@
 
 
 import math
+from pathlib import Path
 
 import makegraphitics as mg
 import numpy as np
 import yaml
 
-config = yaml.load(open("config.yaml"), Loader=yaml.FullLoader)
+with Path("config.yaml").open() as f:
+    config = yaml.safe_load(f)
 forcefield = "GraFF_5"
 graphite = mg.molecules.Graphite()
 bulk = mg.Crystal(graphite, [21, 12, 1])

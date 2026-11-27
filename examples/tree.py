@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 
 
+from pathlib import Path
+
 import makegraphitics as mg
 import numpy as np
 import yaml
 
-config = yaml.load(open("config.yaml"), Loader=yaml.FullLoader)
+with Path("config.yaml").open() as f:
+    config = yaml.safe_load(f)
 forcefield = "OPLS"
 
 vdw_defs = {1: 90, 2: 91}

@@ -2,11 +2,13 @@
 
 
 from math import cos, pi
+from pathlib import Path
 
 import makegraphitics as mg
 import yaml
 
-config = yaml.load(open("config.yaml"), Loader=yaml.FullLoader)
+with Path("config.yaml").open() as f:
+    config = yaml.safe_load(f)
 forcefield = "OPLS"
 
 x_length: int = 20
