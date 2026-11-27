@@ -4,14 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "makegraphitics"
-version = "1.0.0"
+version = "1.1.0"
 description = "Tool to build graphitic structures for atomistic simulation"
 keywords = ["graphene", "graphite"]
 authors = [{ name = "Tim" }]
 license-files = ["LICEN[CS]E*"]
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["pyyaml", "scikit-learn", "numpy", "scipy"]
+dependencies = ["pyyaml", "numpy", "scipy"]
+
+[project.optional-dependencies]
+test = ["pytest>=9"]
 
 [project.urls]
 repository = "https://github.com/TimKruikemeijerTUe/make-graphitics"
@@ -24,3 +27,34 @@ include = ["makegraphitics*"]
 
 [tool.setuptools.package-data]
 makegraphitics = ["params/*.data", "params/*.prm", "params/*.yaml"]
+
+[tool.pytest]
+minversion = "9.0"
+addopts = ["-rA"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "N802",
+    "N803",
+    "N806",
+    "E501",
+    "ERA",
+    "T201",
+    "INP001",
+    "D100",
+    "D203",
+    "D413",
+    "RET504",
+    "TD",
+    "RUF001",
+    "D213",
+    "COM812",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S101", "PLR2004"]
