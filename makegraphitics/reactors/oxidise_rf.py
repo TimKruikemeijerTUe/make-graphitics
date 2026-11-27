@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 
-import os
+from pathlib import Path
 
 import numpy as np
 from sklearn.ensemble import RandomForestRegressor
@@ -14,9 +14,9 @@ class Reaction:
         self.second = second
 
 
-oxidise_data = os.path.dirname(__file__) + "/../params/oxidise.data"
+oxidise_data = Path(__file__).resolve().parent.parent / "params" / "oxidise.data"
 reactions = []
-with open(oxidise_data) as f:
+with oxidise_data.open() as f:
     count = 0
     for line in f:
         count += 1

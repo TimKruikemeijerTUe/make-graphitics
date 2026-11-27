@@ -276,7 +276,7 @@ class Oxidiser(Reactor):
             if self.video_lammps and not self.Noxygens % self.video_lammps:
                 self.output_snapshot(
                     crystal,
-                    format_="lammps",
+                    format="lammps",
                     filename=str(self.Noxygens),
                 )
 
@@ -306,7 +306,7 @@ class Oxidiser(Reactor):
         first_neighbours = set(first_neighbours) - {i, j}
         if len(first_neighbours) != expected_first_neighbours:
             raise ValueError(
-                f"Not enough first neighbours: {i=} {j=} {first_neighbours=}"
+                f"Not enough first neighbours: {i=} {j=} {first_neighbours=}",
             )
 
         second_neighbours = set()
@@ -319,7 +319,7 @@ class Oxidiser(Reactor):
         second_neighbours = second_neighbours - first_neighbours - {i, j}
         if len(second_neighbours) != expected_second_neighbours:
             raise ValueError(
-                f"Not enough second neighbours: {i=} {j=} {second_neighbours=}"
+                f"Not enough second neighbours: {i=} {j=} {second_neighbours=}",
             )
 
         return list(first_neighbours) + list(second_neighbours)

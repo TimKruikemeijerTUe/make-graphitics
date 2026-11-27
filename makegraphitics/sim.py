@@ -58,7 +58,7 @@ class Sim:
 
     def generate_bond_graph(self, bonds):
         N = int(np.amax(bonds))  # Number of atoms
-        bond_graph = dict()
+        bond_graph = {}
         for i in range(N):
             bond_graph[i] = set()
 

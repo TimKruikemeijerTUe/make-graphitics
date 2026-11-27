@@ -2,12 +2,13 @@
 
 
 import numpy as np
+from pathlib import Path
 
 from .sim import Sim
 
 
 class ReadLammpsData(Sim):
-    def __init__(self, filename):
+    def __init__(self, filename: str | Path) -> None:
         """Given a lammps data file this script will read in all
         the available data.
         Data that can be read in are listed in self.attributes.
@@ -16,7 +17,7 @@ class ReadLammpsData(Sim):
         Copy attributes to another class with:
         ReadLammpsData.__dict__ = obj.__dict__.copy()
         """
-        self.filename = filename
+        self.filename = Path(filename)
         self.attributes = {
             "masses",
             "coords",
@@ -44,7 +45,7 @@ class ReadLammpsData(Sim):
             "improper_coeffs",
         }
 
-        with open(self.filename) as datafile:
+        with self.filename.open() as datafile:
             number_of_lines = 0
             for line in datafile:
                 number_of_lines += 1

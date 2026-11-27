@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 
 
+from pathlib import Path
+
+
 class OPLS_Reader:
-    def __init__(self, datafile):
+    def __init__(self, datafile: str | Path) -> None:
         self.setup_dicts()
         self.main = {
             "atom    ": self.add_mass,
@@ -14,7 +17,7 @@ class OPLS_Reader:
             "imptors ": self.add_improper,
         }
 
-        with open(datafile) as f:
+        with Path(datafile).open() as f:
             for line in f:
                 if len(line) > 7:
                     self.readline(line)

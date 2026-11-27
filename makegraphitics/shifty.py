@@ -9,7 +9,7 @@ from .write_coords import Writer
 
 
 class Shifter:
-    def __init__(self, sim, output_style="xyz", target=0):
+    def __init__(self, sim, output_style: str = "xyz", target=0) -> None:
         self.sim = sim
         self.coords = sim.coords
         self.mol = sim.molecule_labels
@@ -25,15 +25,15 @@ class Shifter:
             rotated_coords = self.rotate_molecule(rotation * pi / 180.0)
             self.write_shifted_coords(rotated_coords, rotation)
 
-    def rotate_molecule(self, theta):
-        sint = sin(theta)
-        cost = cos(theta)
+    def rotate_molecule(self, theta: float):
+        sint: float = sin(theta)
+        cost: float = cos(theta)
         new_coords = np.empty(np.shape(self.coords))
         for i in range(len(self.coords)):
             if self.mol[i] == self.target:
-                a = cost * self.coords[i][0] - sint * self.coords[i][1]
-                b = sint * self.coords[i][0] + cost * self.coords[i][1]
-                c = self.coords[i][2]
+                a: float = cost * self.coords[i][0] - sint * self.coords[i][1]
+                b: float = sint * self.coords[i][0] + cost * self.coords[i][1]
+                c: float = self.coords[i][2]
                 new_coords[i] = [a, b, c]
             else:
                 new_coords[i] = self.coords[i]

@@ -12,7 +12,12 @@ class Reactor:
         """Perform reaction on sim, return with changes."""
         raise NotImplementedError
 
-    def output_snapshot(self, sim, format_="xyz", filename="out"):
+    def output_snapshot(
+        self,
+        sim,
+        format_: str = "xyz",
+        filename: str = "out",
+    ) -> None:
         if format_ == "xyz":
             out = Writer(sim)
             out.write_xyz(filename=filename + ".xyz", option="a")

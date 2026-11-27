@@ -5,10 +5,10 @@ import numpy as np
 
 
 class Lattice:
-    def __init__(self, cell_dimensions):
-        self.cell_dimensions = cell_dimensions
+    def __init__(self, cell_dimensions: list[float]) -> None:
+        self.cell_dimensions: list[float] = cell_dimensions
 
-    def lattice_size_vdw(self, vdw_cutoff):
+    def lattice_size_vdw(self, vdw_cutoff: float) -> list[int]:
         # Will result in a cell at least as big as 2 * vdw_cutoff
         # in all directions
         Nlattice_points = []
@@ -17,7 +17,7 @@ class Lattice:
             Nlattice_points.append(Npoints_on_axis)
         return Nlattice_points
 
-    def lattice_size_layers(self, vdw_cutoff, N_layers):
+    def lattice_size_layers(self, vdw_cutoff: float, N_layers: int) -> list[int]:
         # Define a cell as big as 2 * vdw_cutoff in x y direction
         # and a specified number of cells in z
         Nlattice_points = []

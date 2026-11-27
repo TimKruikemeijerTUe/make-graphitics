@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 
 
+from pathlib import Path
+
 import numpy as np
 
 from makegraphitics.sim import Sim
 
 
 class Writer:
-    def __init__(self, sim: Sim, system_name="comment line"):
+    def __init__(self, sim: Sim, system_name: str = "comment line") -> None:
         # Takes a numpy 3xN array of atom coordinates and outputs
         # them in different formats for viewing/modelling
         self.coords = sim.coords
@@ -25,7 +27,7 @@ class Writer:
         self.improper_labels = sim.improper_labels
 
         self.box_dimensions = sim.box_dimensions
-        self.system_name = system_name
+        self.system_name: str = system_name
 
         if hasattr(sim, "masses"):
             self.masses = sim.masses
@@ -53,8 +55,9 @@ class Writer:
             maxcoeff = max(getattr(self, coeff)) if hasattr(sim, coeff) else 0
             setattr(self, "n" + type_list + "_types", max(maxcoeff, maxlabel))
 
-    def write_xyz(self, filename="out.xyz", option="w"):
-        with open(filename, option) as outfile:
+    def write_xyz(self, filename: str | Path = "out.xyz", option: str = "w") -> None:
+        filename = Path(filename)
+        with filename.open(option) as outfile:
             outfile.write(str(len(self.coords)) + "\n" + self.system_name + "\n")
             for i in range(len(self.coords)):
                 xyz = (
@@ -89,13 +92,14 @@ class Writer:
                 outfile.write(atom_label + xyz + "\n")
             print("Coords written to " + str(filename))
 
-    def write_reaxff(self, filename="data.lammps"):
+    def write_reaxff(self, filename: str | Path = "data.lammps") -> None:
         # atom_type charge
         masses = np.unique(self.masses.values())
-        nreax_types = len(masses)
+        nreax_types: int = len(masses)
         # reax_types = {mass:i+1 for i,mass in enumerate(masses)}
         reax_types = {12.011: 1, 1.008: 2, 15.999: 3}
-        with open(filename, "w") as outfile:
+        filename = Path(filename)
+        with filename.open("w") as outfile:
             outfile.write(
                 "# "
                 + self.system_name
@@ -149,9 +153,10 @@ class Writer:
 
             print("Coords written to " + filename)
 
-    def write_lammps(self, filename="data.lammps"):
+    def write_lammps(self, filename: str | Path = "data.lammps") -> None:
         # atom_type full
-        with open(filename, "w") as outfile:
+        filename = Path(filename)
+        with filename.open("w") as outfile:
             outfile.write(
                 "# "
                 + self.system_name

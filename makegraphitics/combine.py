@@ -9,7 +9,7 @@ from .sim import Sim
 
 
 class Combine(Sim):
-    def __init__(self, sim1, sim2):
+    def __init__(self, sim1: Sim, sim2: Sim) -> None:
         # combine two Crystal objects
         # keep cell size from sim1
         natoms1 = len(sim1.coords)
