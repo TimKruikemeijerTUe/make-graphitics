@@ -3,7 +3,7 @@
 
 import makegraphitics as mg
 
-flake_radius = 25
+flake_radius = 25.0
 layout: list[int] = [1, 1, 1]  # make a 1x1x1 array of flakes
 
 motif = mg.molecules.Hexagon_Graphene(flake_radius)

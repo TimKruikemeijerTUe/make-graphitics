@@ -6,7 +6,7 @@ import numpy as np
 import makegraphitics as mg
 
 vdw_defs: dict[int, int] = {1: 90, 2: 91}
-R = 15
+R = 15.0
 GO_separation = 10  # approx 1 nm in experiment (with water!)
 
 oxidiser = mg.reactors.Oxidiser(
