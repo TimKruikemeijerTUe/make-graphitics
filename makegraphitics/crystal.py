@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 from makegraphitics.molecules import Molecule
 
@@ -23,7 +23,7 @@ class Crystal(Sim):
     ) -> None:
 
         self.molecule: Molecule = molecule
-        self.config = self.molecule.crystal_params()
+        self.config = self.molecule.crystal_params()  # Only place crystal_params is
         self.forcefield: str = forcefield
         self.lattice: Lattice = self.init_lattice()
         self.lattice_dimensions: list[int] = self.determine_lattice(lattice_dimensions)
@@ -37,18 +37,15 @@ class Crystal(Sim):
 
     def determine_lattice(
         self,
-        lattice_dimensions: list[int] | str | None,
+        lattice_dimensions: list[int] | Literal["vdw", "layers"] | None,
     ) -> list[int]:
         # TODO Reason for existence?
         if not lattice_dimensions:
             return [1, 1, 1]
         if lattice_dimensions == "vdw":
-            return self.lattice.lattice_size_vdw(self.config["system"]["vdw_cutoff"])
+            return self.lattice.lattice_size_vdw()
         if lattice_dimensions == "layers":
-            return self.lattice.lattice_size_layers(
-                self.config["system"]["vdw_cutoff"],
-                self.config["system"]["N_layers"],
-            )
+            return self.lattice.lattice_size_layers()
         return lattice_dimensions
 
     def generate_structure(self) -> None:

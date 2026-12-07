@@ -1,0 +1,3 @@
+system:
+    vdw_cutoff: 12.0
+    N_layers: 2
