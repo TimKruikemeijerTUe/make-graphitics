@@ -35,6 +35,16 @@ COMPASS:
 
 Driedling:
     CC: 1.3838          # Driedling
-    layer_gap:  3.3955
+    layer_gap: 3.3955
     CH: 1.020
     dq: 0.062
+
+REBO: # TODO Finish; doi: 10.1063/1.481208
+    CC: 1.420
+
+AIREBO: # TODO Finish; doi: 10.1063/1.481208
+    CC: 1.396
+    layer_gap: 3.358 # https://github.com/AMC1994/PhD-/blob/main/lammps_gen_graphite_airebo.py
+
+AIREBO-M: # TODO
+    CC: 1.396
